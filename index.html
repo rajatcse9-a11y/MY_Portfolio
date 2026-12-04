@@ -508,6 +508,16 @@
     .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
     footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
   }
+  .hero-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  display: block;
+  }
 </style>
 </head>
   <script type="application/ld+json">
@@ -551,6 +561,7 @@
       </div>
     </div>
     <div class="hero-panel fi" style="transition-delay:0.18s">
+      <img src="rajat.jpg" alt="Rajat Maurya" class="hero-photo" width="640" height="640">
       <div class="panel-card">
         <div><span class="avail-dot"></span><span class="avail-text">Available for Internships</span></div>
         <div class="avail-sub">Open to ML / Data Science roles</div>
