@@ -508,16 +508,38 @@
     .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
     footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
   }
-  .hero-photo {
+  .photo-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  padding: 5px;
+  border-radius: 50%;
+  align-self: center;
+  margin-bottom: 0.5rem;
+}
+.photo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#c0392b, #e8846a, #f5f2ec, #1a1814, #c0392b);
+  animation: spin 4s linear infinite;
+}
+.hero-photo {
+  position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
+  border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border: 4px solid var(--bg);
   display: block;
-  }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .photo-wrap::before { animation: none; }
+}
+ 
 </style>
 </head>
   <script type="application/ld+json">
@@ -561,11 +583,14 @@
       </div>
     </div>
     <div class="hero-panel fi" style="transition-delay:0.18s">
-      <img src="Screenshot_2026-12-02-00-50-38-776_com.miui.gallery.jpg" alt="Rajat Maurya" class="hero-photo" width="640" height="640">
+      <div class="photo-wrap">
+        <img src="IMG_20261204_082040.jpg" alt="Rajat Maurya" class="hero-photo" width="640" height="640">
+      </div>
       <div class="panel-card">
         <div><span class="avail-dot"></span><span class="avail-text">Available for Internships</span></div>
         <div class="avail-sub">Open to ML / Data Science roles</div>
       </div>
+
       <div class="stats-row">
         <div class="stat-box">
           <div class="stat-n">8+</div>
