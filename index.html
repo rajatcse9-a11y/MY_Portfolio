@@ -74,7 +74,7 @@
 
   /* HERO */
   #hero {
-    min-height: 100vh;
+    min-height: min(100vh, 760px);
     display: flex;
     align-items: center;
     padding: 8rem 3rem 5rem;
@@ -190,6 +190,36 @@
     line-height: 1;
   }
   .stat-l { font-size: 0.65rem; color: var(--ink3); margin-top: 0.3rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* PHOTO (circle + rotating outline) */
+  .photo-wrap {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    padding: 5px;
+    border-radius: 50%;
+    align-self: center;
+    margin-bottom: 0.5rem;
+  }
+  .photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(#c0392b, #e8846a, #f5f2ec, #1a1814, #c0392b);
+    animation: spin 4s linear infinite;
+  }
+  .hero-photo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 4px solid var(--bg);
+    display: block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* DIVIDER */
   .divider {
@@ -496,51 +526,22 @@
   @media (prefers-reduced-motion: reduce) {
     .fi { opacity: 1; transform: none; transition: none; }
     .avail-dot { animation: none; }
+    .photo-wrap::before { animation: none; }
   }
 
+  /* MOBILE (sabse last me rakhna) */
   @media (max-width: 768px) {
     nav { padding: 1rem 1.4rem; }
     .nav-links { gap: 1.2rem; }
-    #hero { padding: 6rem 1.4rem 3rem; }
+    #hero { padding: 6rem 1.4rem 3rem; min-height: auto; }
     .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
     #about, #projects, #contact { padding: 4rem 1.4rem; }
     #skills { padding: 4rem 1.4rem; }
     .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
     footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
+    .photo-wrap { width: 200px; height: 200px; }
   }
-  .photo-wrap {
-  position: relative;
-  width: 240px;
-  height: 240px;
-  padding: 5px;
-  border-radius: 50%;
-  align-self: center;
-  margin-bottom: 0.5rem;
-}
-.photo-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(#c0392b, #e8846a, #f5f2ec, #1a1814, #c0392b);
-  animation: spin 4s linear infinite;
-}
-.hero-photo {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 20%;
-  border: 4px solid var(--bg);
-  display: block;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .photo-wrap::before { animation: none; }
-}
- 
-</style>
+    </style>
 </head>
   <script type="application/ld+json">
 {
